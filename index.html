@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositório Retrô</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <ul class="menu">
+      <li title="home"><a href="./index.html" class="menu-button home">menu</a></li>
+      <li title="about"><a href="./sobre.html" class="active about">about</a></li>
+      <li title="archive"><a href="arquivo.html" class="archive">archive</a></li>
+      <li title="contact"><a href="./contato.html" class="contact">contact</a></li>
+    </ul>
+    
+    <ul class="menu-bar" id="menuBar">
+        <li><a href="#" class="menu-button-close">Fechar</a></li>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./sobre.html">About</a></li>
+    </ul>
+
+    <div class="scanlines"></div>
+
+   <div class="intro-wrap">
+    <div class="noise"></div>
+    <div class="noise noise-moving"></div>
+    
+    <div class="main-content">
+        <h1 class="typing-animation">SISTEMA INICIALIZADO...</h1>
+        <p class="typing-animation delay-1">BEM-VINDO AO MEU REPOSITÓRIO.</p>
+        <p class="typing-animation delay-2">NAVEGUE PELO MENU LATERAL PARA VER MEUS SITES.</p>
+    </div>
+
+    <div class="play">ON-LINE</div>
+    <div class="time">👨‍💻</div>
+</div>
+    
+    
+    <script>
+        // Selecionamos os botões e a barra
+        const menuBtns = document.querySelectorAll('.menu-button, .menu-button-close');
+        const menuBar = document.getElementById('menuBar');
+
+        // Adicionamos o evento de clique para abrir/fechar
+        menuBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault(); // Evita que a página pule
+                menuBar.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

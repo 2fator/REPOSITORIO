@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Repositório Retrô</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <ul class="menu">
+      <li title="home"><a href="index.html" class="menu-button home">menu</a></li>
+      <li title="about"><a href="sobre.html" class="about">about</a></li>
+      <li title="archive"><a href="arquivo.html" class="archive">archive</a></li>
+      <li title="contact"><a href="contato.html" class="active contact">contact</a></li>
+    </ul>
+    
+    <ul class="menu-bar" id="menuBar">
+        <li><a href="#" class="menu-button-close">FECHAR [X]</a></li>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="sobre.html">SOBRE MIM</a></li>
+        <li><a href="contato.html">CONTATO</a></li>
+    </ul>
+
+    <div class="scanlines"></div>
+
+    <div class="intro-wrap">
+        <div class="noise"></div>
+        <div class="noise noise-moving"></div>
+
+        <div class="contact-frame">
+            <div class="terminal-header">
+                <span class="terminal-title">COMMS_LINK.EXE</span>
+                <div class="terminal-controls">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+            </div>
+
+            <form action="#" method="POST" class="terminal-body">
+                <div class="input-group">
+                    <label for="name">ID_USUARIO:></label>
+                    <input type="text" id="name" name="name" placeholder="Wenderson..." required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">EMAIL_REF:></label>
+                    <input type="email" id="email" name="email" placeholder="reiswenderson135@gmail.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="message">MSG_DATA:></label>
+                    <textarea id="message" name="message" rows="4" placeholder="Entre em contato..."></textarea>
+                </div>
+
+                <button type="submit" class="terminal-btn">
+                    [ EXECUTAR_ENVIO ]
+                </button>
+
+                <a href="https://wa.me/5598981776881" target="_blank" class="whatsapp-link">
+                    [ INICIAR_CHAT_DIRETO_WA ]
+                </a>
+            </form>
+            
+            <div class="terminal-footer">
+                <p class="typing-animation">Aguardando entrada de dados do terminal...</p>
+            </div>
+        </div>
+
+        <div class="play">CONNECT</div>
+        <div class="time">PORT_8080</div>
+    </div>
+
+    <a href="https://wa.me/5598981776881" class="wa-float" target="_blank" title="Fale comigo no WhatsApp">
+        <i class="fa fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Lógica para abrir/fechar o menu lateral
+        const menuBtns = document.querySelectorAll('.menu-button, .menu-button-close');
+        const menuBar = document.getElementById('menuBar');
+
+        menuBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                menuBar.classList.toggle('open');
+            });
+        });
+
+        // Som de "beep" opcional ao clicar (se você quiser usar)
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('click', () => {
+                console.log("Beep! Ação executada.");
+            });
+        });
+    </script>
+</body>
+</html>

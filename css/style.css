@@ -1,0 +1,573 @@
+@import url('https://fonts.googleapis.com/css?family=Press+Start+2P');
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.0.3/css/font-awesome.min.css");
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #000;
+    color: #EEEEEE;
+    font-family: "Lato", sans-serif;
+    overflow: hidden;
+}
+
+/* --- MENUS --- */
+.menu, .menu-bar {
+    position: fixed;
+    top: 0; /* Alinhado ao topo */
+    left: 0;
+    height: 100%;
+    list-style-type: none;
+    background: #f7f7f7;
+    z-index: 2000; /* Maior que o noise */
+    box-shadow: 2px 0 18px rgba(0, 0, 0, 0.5);
+}
+
+.menu { width: 5em; }
+
+.menu li a {
+    display: inline-block;
+    text-indent: -500em;
+    height: 5em;
+    width: 5em;
+    line-height: 5em;
+    text-align: center;
+    color: #72739f;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background 0.1s ease-in-out;
+}
+
+.menu li a:before {
+    font-family: FontAwesome;
+    text-indent: 0em;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    font-size: 1.4em;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Ícones */
+.menu li a.search:before { content: "\f002"; }
+.menu li a.archive:before { content: "\f187"; }
+.menu li a.pencil:before { content: "\f040"; }
+.menu li a.contact:before { content: "\f003"; }
+.menu li a.about:before { content: "\f007"; }
+.menu li a.home:before { content: "\f039"; }
+
+.menu-bar {
+    left: 5em;
+    width: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    background: #fff;
+    z-index: 1999;
+}
+
+.menu-bar.open { width: 15em; }
+
+.menu-bar li a {
+    display: block;
+    height: 4em;
+    line-height: 4em;
+    text-align: center;
+    color: #72739f;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.menu-bar li a:hover, .menu li a:hover {
+    background: #267fdd;
+    color: #fff;
+}
+
+/* --- EFEITOS RETRÔ (TV) --- */
+.intro-wrap {
+    width: 100vw; height: 100vh;
+    background: #2b52ff;
+    font-family: 'Press Start 2P', cursive;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.noise, .scanlines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 500;
+}
+
+.scanlines {
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, .5) 51%);
+    background-size: 100% 4px;
+    animation: scanlines .2s linear infinite;
+    opacity: 0.3;
+}
+
+.play, .time {
+    position: absolute;
+    font-size: 2rem;
+    animation: rgbText 2s infinite alternate;
+}
+.play { left: 8rem; top: 5rem; } /* Afastado da barra lateral */
+.time { right: 2rem; top: 5rem; }
+
+@keyframes scanlines { from { background-position: 0 0; } to { background-position: 0 4px; } }
+@keyframes rgbText { 
+    0% { text-shadow: -2px 0 red, 2px 0 cyan; } 
+    100% { text-shadow: 2px 0 red, -2px 0 cyan; } 
+}
+.time2 { right: 2rem; top: 5rem; }
+
+@keyframes scanlines { from { background-position: 0 0; } to { background-position: 0 4px; } }
+@keyframes rgbText { 
+    0% { text-shadow: -2px 0 red, 2px 0 cyan; } 
+    100% { text-shadow: 2px 0 red, -2px 0 cyan; } 
+    
+}
+#time2{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* Ocupa a tela toda agora */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* --- ESTILO DO CONTEÚDO CENTRAL --- */
+.main-content {
+    z-index: 10;
+    text-align: left; /* Alinhado à esquerda parece mais terminal/retro */
+    max-width: 800px;
+    padding: 0 2rem;
+}
+
+/* --- ANIMAÇÃO MÁQUINA DE ESCREVER --- */
+.typing-animation {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #fff; /* Cursor piscando */
+    width: 0;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    animation: 
+        typing 3.5s steps(40, end) forwards,
+        blink-caret 0.75s step-end infinite;
+}
+
+/* Delays para as frases aparecerem uma depois da outra */
+.delay-1 { animation-delay: 4s; }
+.delay-2 { animation-delay: 8s; }
+
+/* Animação do preenchimento do texto */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Animação do cursor (piscando) */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #fff; }
+}
+
+/* Ajuste do PLAY e TIME para não sumirem no fundo */
+.play, .time {
+    z-index: 600;
+}
+/* Container Principal do Sobre */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    z-index: 10;
+    max-width: 900px;
+    padding: 20px;
+}
+
+/* Moldura da Foto Estilo Retro */
+.about-image {
+    position: relative;
+    border: 4px solid #fff;
+    padding: 5px;
+    background: #000;
+    box-shadow: 10px 10px 0px #fd5d8d; /* Sombra sólida retro */
+}
+
+.about-image img {
+    width: 200px;
+    height: 200px;
+    filter: grayscale(1) contrast(1.2); /* Efeito foto antiga */
+    display: block;
+}
+
+.status-badge {
+    background: #00ff00;
+    color: #000;
+    font-size: 10px;
+    padding: 5px;
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    font-family: 'Press Start 2P';
+}
+
+/* Texto e Tags */
+.about-text {
+    color: #fff;
+    text-align: left;
+}
+
+.skills-tags {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    opacity: 0; /* Começa invisível */
+    animation: fadeIn 1s forwards;
+}
+
+.skills-tags span {
+    background: #fff;
+    color: #2b52ff;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Delays extras para o Sobre */
+.delay-3 { animation-delay: 10s; }
+.delay-4 { animation-delay: 14s; }
+.delay-5 { animation-delay: 17s; }
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-text {
+        text-align: center;
+    }
+}
+/* --- AJUSTES GERAIS DE RESPONSIVIDADE --- */
+
+@media (max-width: 768px) {
+    /* Impede o scroll horizontal */
+    body {
+        overflow-x: hidden;
+        overflow-y: auto; /* Permite rolar para baixo no celular */
+    }
+
+    /* 1. Ajuste do Menu Lateral para Celular */
+    .menu {
+        width: 100%; /* Ocupa a largura toda */
+        height: 4em; /* Fica uma barra horizontal no topo */
+        display: flex;
+        justify-content: space-around;
+        flex-direction: row; /* Ícones lado a lado */
+    }
+
+    .menu li {
+        display: inline-block;
+        flex: 1;
+    }
+
+    .menu li a {
+        width: 100%;
+        height: 4em;
+        line-height: 4em;
+    }
+
+    /* 2. Ajuste da Barra que abre (Menu-Bar) */
+    .menu-bar {
+        left: 0;
+        top: 4em; /* Abre abaixo da barra de ícones */
+        width: 100%;
+        height: 0;
+        transition: height 0.3s ease-in-out;
+    }
+
+    .menu-bar.open {
+        width: 100%;
+        height: auto; /* Cresce para baixo */
+        max-height: 300px;
+    }
+
+    /* 3. Ajuste do Conteúdo (Intro Wrap) */
+    .intro-wrap {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 5em; /* Espaço para não ficar atrás do menu */
+        padding-bottom: 2em;
+        flex-direction: column;
+    }
+
+    /* 4. Ajuste da Seção Sobre Mim */
+    .about-container {
+        flex-direction: column; /* Foto em cima, texto embaixo */
+        gap: 30px;
+        width: 95%;
+        padding: 10px;
+    }
+
+    .about-image img {
+        width: 150px; /* Foto menor no celular */
+        height: 150px;
+    }
+
+    .about-text {
+        text-align: center;
+        width: 100%;
+    }
+
+    /* 5. Ajuste da Animação de Texto */
+    .typing-animation {
+        font-size: 0.9rem; /* Texto menor para não quebrar linha errado */
+        white-space: normal; /* Permite quebra de linha no celular se necessário */
+        width: auto;
+        border-right: none; /* Remove o cursor para não bugar na quebra de linha */
+        animation: fadeIn 1s forwards; /* No celular é melhor apenas surgir */
+        opacity: 0;
+    }
+
+    /* 6. Ajuste dos Textos Flutuantes (PLAY/TIME) */
+    .play {
+        left: 1rem;
+        top: 4.5rem;
+        font-size: 1rem;
+    }
+
+    .time {
+        right: 1rem;
+        top: 4.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animação simples para o texto no mobile */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+/* --- TELA DE CONTATO TERMINAL --- */
+.contact-frame {
+    z-index: 1000;
+    width: 90%;
+    max-width: 600px;
+    background: rgba(0, 20, 0, 0.9); /* Verde bem escuro */
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.terminal-header {
+    background: #00ff00;
+    color: #000;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.terminal-controls .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 5px;
+    border: 1px solid #000;
+}
+
+.terminal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+}
+
+.input-group label {
+    color: #00ff00;
+    font-size: 14px;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.input-group input, 
+.input-group textarea {
+    background: transparent;
+    border: 1px solid #004400;
+    color: #00ff00;
+    padding: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+}
+
+.terminal-btn {
+    background: transparent;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 15px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    transition: 0.3s;
+}
+
+.terminal-btn:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+.terminal-footer {
+    padding: 10px;
+    border-top: 1px solid #004400;
+    font-size: 10px;
+    color: #008800;
+    text-align: left;
+}
+
+/* Responsividade do Contato */
+@media (max-width: 768px) {
+    .contact-frame {
+        width: 95%;
+        margin-top: 60px;
+    }
+    .terminal-btn {
+        font-size: 8px;
+    }
+}
+/* Botão dentro do Terminal */
+.whatsapp-link {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #25D366; /* Cor oficial do WhatsApp */
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    border: 1px dashed #25D366;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.whatsapp-link:hover {
+    background: rgba(37, 211, 102, 0.1);
+    box-shadow: 0 0 15px #25D366;
+    text-shadow: 0 0 5px #fff;
+}
+
+/* Botão Flutuante (Opcional - fica no canto da tela) */
+.wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+/* Garante que a página de projetos permita rolagem e organize os itens */
+.projects-page {
+    display: block !important; /* Muda de flex para block para permitir o scroll natural */
+    overflow-y: auto !important; 
+    height: 100vh;
+    padding: 80px 20px 20px 80px; /* Espaço para o menu lateral */
+}
+
+/* O Grid que organiza os cards */
+.projects-grid {
+    display: grid;
+    /* Cria colunas automáticas: mínimo 280px, máximo 1 fração do espaço */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+/* Força todas as imagens a terem o mesmo tamanho dentro do "monitor" */
+.screen {
+    position: relative;
+    width: 100%;
+    height: 200px; /* Altura fixa para alinhar todos os cards */
+    background: #000;
+    overflow: hidden;
+    border-bottom: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a foto preencher o espaço sem distorcer */
+    object-position: top; /* Foca no topo da captura de tela */
+}
+@media (max-width: 768px) {
+    .projects-page {
+        padding: 80px 15px 20px 15px; /* Remove o recuo da esquerda no mobile */
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr; /* Força uma coluna só no celular */
+    }
+    @media (max-width: 768px) {
+    .projects-container h1, 
+    .about-text h1 {
+        font-size: 0.8rem; /* Diminuído para caber na largura do celular */
+    }
+
+    .typing-animation {
+        font-size: 0.7rem; /* Tamanho menor para os parágrafos */
+        border-right-width: 2px; /* Cursor mais fino no celular */
+    }
+
+    /* Ajuste para não cortar o texto se a frase for muito longa */
+    .about-text p, .projects-container p {
+        max-width: 90% ;
+    }
+
+    /* Caso o texto seja MUITO longo e ainda quebre, usamos isso: */
+    .typing-animation.long-text {
+        white-space: normal; /* Permite quebra de linha */
+        width: 100%;
+        animation: fadeIn 1s forwards; /* No mobile, frases longas apenas surgem */
+        border-right: none;
+    }
+    
+}
+}
